@@ -1,4 +1,4 @@
-"""Keep allow_on_submit only for FBR response/custom fields; remove core SI overrides."""
+"""Keep post-submit edits limited to FBR response and tax configuration fields."""
 
 import frappe
 
@@ -11,9 +11,6 @@ CORE_DOCFIELD_SETTERS = [
 	("Sales Invoice", "debit_to"),
 	("Sales Invoice", "territory"),
 	("Sales Invoice", "customer_address"),
-	("Sales Invoice", "tax_category"),
-	("Sales Invoice", "taxes_and_charges"),
-	("Sales Invoice", "taxes"),
 	("Sales Invoice", "total_qty"),
 	("Sales Invoice", "base_total"),
 	("Sales Invoice", "base_net_total"),
@@ -31,7 +28,6 @@ CORE_DOCFIELD_SETTERS = [
 	("Sales Invoice", "in_words"),
 	("Sales Invoice", "outstanding_amount"),
 	("Sales Invoice", "other_charges_calculation"),
-	("Sales Invoice Item", "item_tax_template"),
 	("Sales Invoice Item", "qty"),
 	("Sales Invoice Item", "rate"),
 	("Sales Invoice Item", "amount"),
@@ -86,6 +82,13 @@ FBR_ALLOW_ON_SUBMIT = {
 	],
 }
 
+# Tax inputs used to correct a submitted invoice. Amounts and calculated tax
+# rows remain read-only; the invoice recalculates them from these inputs.
+TAX_ALLOW_ON_SUBMIT = {
+	"Sales Invoice": ["tax_category", "taxes_and_charges", "items", "apply_tds", "tax_withholding_group"],
+	"Sales Invoice Item": ["item_tax_template", "apply_tds", "tax_withholding_category"],
+}
+
 
 def execute():
 	for doctype, fieldname in CORE_DOCFIELD_SETTERS:
@@ -96,6 +99,10 @@ def execute():
 	for doctype, fields in FBR_ALLOW_ON_SUBMIT.items():
 		for fieldname in fields:
 			_ensure_custom_allow_on_submit(doctype, fieldname)
+
+	for doctype, fields in TAX_ALLOW_ON_SUBMIT.items():
+		for fieldname in fields:
+			_ensure_allow_on_submit(doctype, fieldname)
 
 	frappe.clear_cache(doctype="Sales Invoice")
 	frappe.clear_cache(doctype="Sales Invoice Item")
@@ -127,3 +134,28 @@ def _ensure_custom_allow_on_submit(doctype, fieldname):
 		cf_name = frappe.db.get_value("Custom Field", {"dt": doctype, "fieldname": fieldname}, "name")
 		if cf_name:
 			frappe.db.set_value("Custom Field", cf_name, "allow_on_submit", 1)
+
+
+def _ensure_allow_on_submit(doctype, fieldname):
+	"""Create/update the DocField Property Setter for a core ERPNext field."""
+	if not frappe.get_meta(doctype).has_field(fieldname):
+		return
+
+	name = f"{doctype}-{fieldname}-allow_on_submit"
+	values = {
+		"doctype": "Property Setter",
+		"name": name,
+		"doctype_or_field": "DocField",
+		"doc_type": doctype,
+		"field_name": fieldname,
+		"property": "allow_on_submit",
+		"property_type": "Check",
+		"value": "1",
+		"is_system_generated": 1,
+	}
+	if frappe.db.exists("Property Setter", name):
+		doc = frappe.get_doc("Property Setter", name)
+		doc.update(values)
+		doc.save(ignore_permissions=True)
+	else:
+		frappe.get_doc(values).insert(ignore_permissions=True)

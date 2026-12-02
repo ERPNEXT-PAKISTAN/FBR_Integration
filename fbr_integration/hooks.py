@@ -36,6 +36,7 @@ doc_events = {
 			"fbr_integration.fbr_tax_calculation.sync_item_apply_tds_with_parent",
 			"fbr_integration.fbr_tax_calculation.calculate_fbr_tax",
 			"fbr_integration.fbr_api.enforce_return_invoice_type",
+			"fbr_integration.submitted_invoice_tax_edits.validate_tax_edit_after_submit",
 		],
 		"before_save": [
 			"fbr_integration.fbr_tax_calculation.ensure_pos_flag",
@@ -51,6 +52,7 @@ doc_events = {
 			"fbr_integration.taxation.validation.validate_fbr_invoice_for_submission",
 		],
 		"on_submit": "fbr_integration.fbr_api.after_submit_invoice",
+		"on_update_after_submit": "fbr_integration.submitted_invoice_tax_edits.repost_after_tax_edit",
 	},
 	"POS Invoice": {
 		"before_validate": [
