@@ -22,6 +22,10 @@ from fbr_integration.item_tax_templates import (
 # Fiscal-year style rate window (refreshed on sync when missing/expired).
 RATE_FROM = date(2025, 7, 1)
 RATE_TO = date(2027, 6, 30)
+RATE_236H_FROM = date(2026, 7, 1)
+
+WH_236H_CATEGORY = "WH TAX 0.5% 236H"
+WH_236H_ACCOUNT = "Advance Income Tax Collected – 236H"
 
 # Income-tax style withholding on sales (matches common PK chart seeds).
 WH_SALES_RATES = (1, 1.5, 4, 5, 5.5, 7.5, 8, 9, 10, 11)
@@ -107,6 +111,10 @@ def _ensure_category(
 	rate: float,
 	companies: list[str],
 	account_name: str,
+	rate_from: date | None = None,
+	rate_to: date | None = None,
+	rate_group: str | None = None,
+	tax_deduction_basis: str = "Net Total",
 ):
 	if not frappe.db.exists("DocType", "Tax Withholding Category"):
 		return
@@ -121,13 +129,15 @@ def _ensure_category(
 		return
 
 	rate_row = {
-		"from_date": RATE_FROM,
-		"to_date": RATE_TO,
+		"from_date": rate_from or RATE_FROM,
+		"to_date": rate_to or RATE_TO,
 		"tax_withholding_rate": float(rate),
 		"single_threshold": 0,
 		"cumulative_threshold": 0,
 	}
-	if frappe.db.exists("DocType", "Tax Withholding Group"):
+	if rate_group is not None and frappe.db.exists("DocType", "Tax Withholding Group"):
+		rate_row["tax_withholding_group"] = rate_group
+	elif rate_group is None and group_name and frappe.db.exists("DocType", "Tax Withholding Group"):
 		rate_row["tax_withholding_group"] = group_name
 
 	if frappe.db.exists("Tax Withholding Category", name):
@@ -135,6 +145,9 @@ def _ensure_category(
 		# Keep existing company account rows; add missing companies.
 		existing_companies = {row.company for row in doc.accounts or []}
 		changed = False
+		if doc.tax_deduction_basis != tax_deduction_basis:
+			doc.tax_deduction_basis = tax_deduction_basis
+			changed = True
 		for row in accounts:
 			if row["company"] not in existing_companies:
 				doc.append("accounts", row)
@@ -152,7 +165,7 @@ def _ensure_category(
 			"doctype": "Tax Withholding Category",
 			"name": name,
 			"category_name": name,
-			"tax_deduction_basis": "Net Total",
+			"tax_deduction_basis": tax_deduction_basis,
 			"round_off_tax_amount": 0,
 			"tax_on_excess_amount": 0,
 			"rates": [rate_row],
@@ -164,10 +177,11 @@ def _ensure_category(
 
 
 def expected_category_names() -> list[str]:
-	"""The 29 Tax Withholding Category names this app seeds."""
+	"""The app-seeded Tax Withholding Category names."""
 	names = [f"ST Withheld - {_fmt_rate(rate)}% (FBR)" for rate in ST_WITHHELD_RATES]
 	names.extend(f"WH TAX - {_fmt_rate(rate)}% (Sales)" for rate in WH_SALES_RATES)
 	names.extend(f"Withholding Tax - {_fmt_rate(rate)}% (Purchases)" for rate in WH_PURCHASE_RATES)
+	names.append(WH_236H_CATEGORY)
 	return names
 
 
@@ -231,9 +245,24 @@ def sync_tax_withholding_masters(companies=None):
 			account_name=f"Withholding Tax - {label}%",
 		)
 
+	# Section 236H retailer collection is income tax collected from the customer,
+	# not sales tax withheld at source. Use its own liability account and a blank
+	# rate group so assigning this category to a Customer is sufficient.
+	_ensure_category(
+		name=WH_236H_CATEGORY,
+		group_name="",
+		rate=0.5,
+		companies=companies,
+		account_name=WH_236H_ACCOUNT,
+		rate_from=RATE_236H_FROM,
+		rate_to=RATE_TO,
+		rate_group="",
+		tax_deduction_basis="Gross Total",
+	)
+
 
 def sync_withholding_custom_fields():
-	"""Sales Invoice / Item fields for FBR salesTaxWithheldAtSource."""
+	"""Sales Invoice Item fields for distinct ST and income-tax payload amounts."""
 	custom_fields = {
 		"Sales Invoice Item": [
 			{
@@ -250,6 +279,23 @@ def sync_withholding_custom_fields():
 				"options": "currency",
 				"insert_after": "custom_extra_tax",
 				"description": "Amount sent to FBR as salesTaxWithheldAtSource.",
+			},
+			{
+				"fieldname": "custom_withholding_income_tax_applicable",
+				"label": "Income Tax Withheld / Collected",
+				"fieldtype": "Currency",
+				"options": "currency",
+				"insert_after": "custom_sales_tax_withheld_at_source",
+				"read_only": 1,
+				"description": "Income tax collected from this line, sent as FBR withholdingIncomeTaxApplicable.",
+			},
+			{
+				"fieldname": "custom_withholding_income_tax_section",
+				"label": "Income Tax Withholding Section",
+				"fieldtype": "Data",
+				"insert_after": "custom_withholding_income_tax_applicable",
+				"read_only": 1,
+				"description": "FBR income-tax withholding section for this line, for example 236H.",
 			},
 		],
 		"Sales Invoice": [

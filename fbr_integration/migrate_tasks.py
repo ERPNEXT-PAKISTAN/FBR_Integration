@@ -19,7 +19,7 @@ from fbr_integration.xpos_bridge import sync_xpos_print_formats
 from fbr_integration.workspace_pos import ensure_pos_workspace_links
 
 # Bump when fixture/sync logic changes and a full resync is required.
-FBR_SYNC_VERSION = "2026.10.02"
+FBR_SYNC_VERSION = "2026.12.02"
 
 
 def run_after_migrate():
@@ -45,6 +45,13 @@ def run_after_migrate():
 	ensure_desk_navigation()
 
 	sync_tax_categories()
+	# Fixtures are imported before after_migrate and may contain old core-field
+	# allow_on_submit Property Setters. Reapply the safe policy after fixture sync.
+	from fbr_integration.patches.narrow_allow_on_submit_to_fbr_fields import (
+		execute as narrow_invoice_allow_on_submit,
+	)
+
+	narrow_invoice_allow_on_submit()
 
 	current = frappe.db.get_default("fbr_integration_sync_version")
 	needs_full = current != FBR_SYNC_VERSION

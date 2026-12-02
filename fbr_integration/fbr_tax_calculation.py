@@ -654,9 +654,10 @@ def _default_st_withheld_rate(doc, item) -> float:
 	# Category on the item row is the source of truth (e.g. ST Withheld - 2%).
 	# A leftover sales-tax % in custom_sales_tax_withheld_rate must not win.
 	item_cat = getattr(item, "tax_withholding_category", None) or ""
-	rate = _rate_from_withholding_category(item_cat)
-	if rate:
-		return rate
+	if _is_sales_tax_withheld_category(item_cat):
+		rate = _rate_from_withholding_category(item_cat)
+		if rate:
+			return rate
 
 	existing = float(getattr(item, "custom_sales_tax_withheld_rate", None) or 0)
 	if existing:
@@ -672,54 +673,102 @@ def _default_st_withheld_rate(doc, item) -> float:
 			)
 			or {}
 		)
-		rate = _rate_from_withholding_category(cust.get("tax_withholding_category") or "")
-		if rate:
-			return rate
+		category = cust.get("tax_withholding_category") or ""
+		if _is_sales_tax_withheld_category(category):
+			rate = _rate_from_withholding_category(category)
+			if rate:
+				return rate
 	return 0
 
 
+def _is_sales_tax_withheld_category(category_name) -> bool:
+	name = str(category_name or "").strip().upper()
+	return "ST WITHHELD" in name or "SALES TAX WITHHELD" in name
+
+
+def _income_tax_section_for_category(category_name) -> str:
+	"""Map app-seeded income-tax collection categories to their statutory section."""
+	name = str(category_name or "").strip().upper()
+	if name == "WH TAX 0.5% 236H" or "236H" in name:
+		return "236H"
+	return ""
+
+
 def _allocate_invoice_withholding_to_items(doc):
-	"""When apply_tds built tax_withholding_entries, push totals into FBR item field."""
+	"""Allocate ERPNext withholding entries to separate FBR item tax fields.
+
+	Sales-tax withholding belongs in salesTaxWithheldAtSource. Income-tax
+	collection such as 236H belongs in withholdingIncomeTaxApplicable and must
+	never be silently treated as sales-tax withholding.
+	"""
+	items = list(doc.get("items") or [])
+	for item in items:
+		if hasattr(item, "custom_withholding_income_tax_applicable"):
+			item.custom_withholding_income_tax_applicable = 0
+		if hasattr(item, "custom_withholding_income_tax_section"):
+			item.custom_withholding_income_tax_section = ""
+
 	if not _invoice_considers_tax_withholding(doc):
 		return
 
-	entries = doc.get("tax_withholding_entries") or []
-	if not entries:
-		return
+	entries_by_category = {}
+	for entry in doc.get("tax_withholding_entries") or []:
+		category = str(getattr(entry, "tax_withholding_category", None) or "").strip()
+		if not category:
+			continue
+		withholding_name = getattr(entry, "withholding_name", None)
+		if withholding_name and withholding_name != getattr(doc, "name", None):
+			continue
+		amount = abs(float(getattr(entry, "withholding_amount", None) or 0))
+		if amount:
+			entries_by_category[category] = entries_by_category.get(category, 0.0) + amount
 
-	# Prefer ST Withheld / FBR categories; otherwise use all apply_tds entry amounts.
-	st_total = 0.0
-	all_total = 0.0
-	for entry in entries:
-		amt = abs(float(getattr(entry, "withholding_amount", None) or 0))
-		all_total += amt
-		cat = (getattr(entry, "tax_withholding_category", None) or "").upper()
-		if "ST WITHHELD" in cat or "SALES TAX WITHHELD" in cat:
-			st_total += amt
+	def allocate(amount, target_items, setter):
+		target_items = [
+			item
+			for item in target_items
+			if float(getattr(item, "amount", None) or 0) > 0
+			and _item_considers_tax_withholding(doc, item)
+		]
+		if amount <= 0 or not target_items:
+			return
+		base = sum(abs(float(item.amount or 0)) for item in target_items) or 1
+		allocated = 0.0
+		for idx, item in enumerate(target_items):
+			if idx == len(target_items) - 1:
+				share = round(amount - allocated, 2)
+			else:
+				share = round(amount * abs(float(item.amount or 0)) / base, 2)
+				allocated += share
+			setter(item, share)
 
-	wh_total = st_total if st_total > 0 else all_total
-	if wh_total <= 0:
-		return
+	for category, amount in entries_by_category.items():
+		category_items = [
+			item
+			for item in items
+			if str(getattr(item, "tax_withholding_category", None) or "").strip() == category
+		]
+		if _is_sales_tax_withheld_category(category):
+			# Retain compatibility for older documents where only the invoice-level
+			# withholding category was assigned and child rows had no category.
+			if not category_items:
+				category_items = items
+			def set_st_withheld(item, share):
+				item.custom_sales_tax_withheld_at_source = share
+				line_amount = abs(float(getattr(item, "amount", None) or 0))
+				item.custom_sales_tax_withheld_rate = round(share * 100 / line_amount, 6) if line_amount else 0
+			allocate(amount, category_items, set_st_withheld)
+			continue
 
-	items = [
-		i
-		for i in (doc.items or [])
-		if float(getattr(i, "amount", None) or 0) > 0 and _item_considers_tax_withholding(doc, i)
-	]
-	if not items:
-		return
-
-	base = sum(abs(float(i.amount or 0)) for i in items) or 1
-	allocated = 0.0
-	for idx, item in enumerate(items):
-		if idx == len(items) - 1:
-			share = round(wh_total - allocated, 2)
-		else:
-			share = round(wh_total * (abs(float(item.amount or 0)) / base), 2)
-			allocated += share
-		item.custom_sales_tax_withheld_at_source = share
-		amt = abs(float(item.amount or 0))
-		item.custom_sales_tax_withheld_rate = round((share / amt) * 100, 6) if amt else 0
+		section = _income_tax_section_for_category(category)
+		if not section:
+			continue
+		def set_income_tax(item, share):
+			if hasattr(item, "custom_withholding_income_tax_applicable"):
+				item.custom_withholding_income_tax_applicable = share
+			if hasattr(item, "custom_withholding_income_tax_section"):
+				item.custom_withholding_income_tax_section = section
+		allocate(amount, category_items, set_income_tax)
 
 
 

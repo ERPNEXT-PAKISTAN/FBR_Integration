@@ -303,6 +303,9 @@ def merge_fbr_items(items):
 		"fixedNotifiedValueOrRetailPrice",
 		"salesTaxApplicable",
 		"salesTaxWithheldAtSource",
+		"withholdingIncomeTaxApplicable",
+		"whiT_1",
+		"whiT_2",
 		"extraTax",
 		"furtherTax",
 		"fedPayable",
@@ -318,6 +321,8 @@ def merge_fbr_items(items):
 			item.get("saleType", ""),
 			item.get("sroScheduleNo", ""),
 			item.get("sroItemSerialNo", ""),
+			item.get("whiT_Section_1", ""),
+			item.get("whiT_Section_2", ""),
 		)
 
 		if key not in merged:
@@ -343,6 +348,9 @@ def normalize_fbr_item_numbers(item):
 		"fixedNotifiedValueOrRetailPrice",
 		"salesTaxApplicable",
 		"salesTaxWithheldAtSource",
+		"withholdingIncomeTaxApplicable",
+		"whiT_1",
+		"whiT_2",
 		"extraTax",
 		"furtherTax",
 		"fedPayable",
@@ -801,6 +809,29 @@ def send_invoice_to_fbr(doc, method=None):
 				item=item,
 				section="Item",
 			),
+			"withholdingIncomeTaxApplicable": resolve_payload_value(
+				"withholdingIncomeTaxApplicable",
+				num(getattr(item, "custom_withholding_income_tax_applicable", None) or 0),
+				doc,
+				item=item,
+				section="Item",
+			),
+			"whiT_1": resolve_payload_value(
+				"whiT_1",
+				num(getattr(item, "custom_withholding_income_tax_applicable", None) or 0),
+				doc,
+				item=item,
+				section="Item",
+			),
+			"whiT_2": resolve_payload_value("whiT_2", 0, doc, item=item, section="Item"),
+			"whiT_Section_1": resolve_payload_value(
+				"whiT_Section_1",
+				safe_str(getattr(item, "custom_withholding_income_tax_section", None)),
+				doc,
+				item=item,
+				section="Item",
+			),
+			"whiT_Section_2": resolve_payload_value("whiT_Section_2", "", doc, item=item, section="Item"),
 			"extraTax": resolve_payload_value(
 				"extraTax",
 				format_extra_tax_for_payload(extra_tax, scenario_id),
@@ -834,6 +865,10 @@ def send_invoice_to_fbr(doc, method=None):
 	if is_return_invoice:
 		default_invoice_type = safe_fbr_text(doc.custom_invoice_type) or "Credit Note"
 
+	total_withholding_income_tax = sum(
+		safe_float(item.get("withholdingIncomeTaxApplicable")) for item in items_list
+	)
+
 	payload = {
 		"invoiceType": resolve_payload_value("invoiceType", default_invoice_type, doc),
 		"invoiceDate": resolve_payload_value("invoiceDate", fbr_safe_invoice_date(doc.posting_date), doc),
@@ -858,6 +893,9 @@ def send_invoice_to_fbr(doc, method=None):
 		"remarks": resolve_payload_value("remarks", safe_fbr_text(getattr(doc, "remarks", "")), doc),
 		"buyerRegistrationType": resolve_payload_value(
 			"buyerRegistrationType", safe_fbr_text(doc.custom_tax_payer_type), doc
+		),
+		"totalWithholdingIncomeTaxApplicable": resolve_payload_value(
+			"totalWithholdingIncomeTaxApplicable", total_withholding_income_tax, doc
 		),
 		"items": [normalize_fbr_item_numbers(item) for item in merge_fbr_items(items_list)],
 	}
