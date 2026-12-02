@@ -52,6 +52,7 @@ doc_events = {
 			"fbr_integration.taxation.validation.validate_fbr_invoice_for_submission",
 		],
 		"on_submit": "fbr_integration.fbr_api.after_submit_invoice",
+		"before_update_after_submit": "fbr_integration.submitted_invoice_tax_edits.prepare_tax_edit_after_submit",
 		"on_update_after_submit": "fbr_integration.submitted_invoice_tax_edits.repost_after_tax_edit",
 	},
 	"POS Invoice": {

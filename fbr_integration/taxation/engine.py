@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+
 import frappe
 from frappe.utils import flt
 
@@ -20,7 +22,12 @@ from fbr_integration.taxation.snapshot import apply_tax_snapshots
 
 
 def money(value, precision=2):
-	return flt(value, precision)
+	"""Round monetary values using the commercial half-up rule used by FBR."""
+	try:
+		quantum = Decimal("1").scaleb(-precision)
+		return float(Decimal(str(value or 0)).quantize(quantum, rounding=ROUND_HALF_UP))
+	except (InvalidOperation, TypeError, ValueError):
+		return flt(value, precision)
 
 
 def _item_label(item) -> str:
