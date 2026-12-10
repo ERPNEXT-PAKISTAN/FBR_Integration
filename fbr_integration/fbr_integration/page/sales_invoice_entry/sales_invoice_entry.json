@@ -1,0 +1,16 @@
+{
+ "doctype": "Page",
+ "name": "sales-invoice-entry",
+ "page_name": "sales-invoice-entry",
+ "title": "Sales Invoice Entry",
+ "module": "FBR Integration",
+ "standard": "Yes",
+ "system_page": 0,
+ "roles": [
+  {"role": "Sales User"},
+  {"role": "Sales Manager"},
+  {"role": "Accounts User"},
+  {"role": "Accounts Manager"},
+  {"role": "System Manager"}
+ ]
+}

@@ -1,0 +1,176 @@
+.sie{--bg:#e2f3e8;--surface:#fff;--text:#24483a;--border:#91c6a7;--soft:#e5f3ea;--accent:#16864c;box-sizing:border-box;margin:0;color:var(--text);background:var(--bg);font:14px Arial,sans-serif;min-height:calc(100vh - 100px)}.sie *{box-sizing:border-box}.sie-crumb{background:var(--soft);padding:8px 18px;border-bottom:1px solid #79b99a;font-weight:bold;font-size:12px;color:var(--text)}.sie-crumb span{float:right;font-weight:400}.sie-main{padding:6px 12px;max-width:none;margin:auto}.sie h1{font-size:17px;margin:0 0 5px}.sie h1 small{font-size:12px;font-weight:400;opacity:.8}.sie section{background:var(--surface);border:1px solid var(--border)!important;border-radius:7px;padding:6px 8px;margin-bottom:4px}.sie .bar,.sie .grid{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.sie .bar .spacer,.sie .spacer{flex:1}.sie button{border:0;border-radius:7px;padding:4px 8px;background:var(--soft);color:var(--text);font-weight:bold;cursor:pointer;font-family:inherit;font-size:12px;line-height:18px}.sie button.primary{background:var(--accent);color:#fff}.sie button:disabled{opacity:.45;cursor:not-allowed}.sie .pill{padding:3px 8px;background:var(--soft);border-radius:20px;font-weight:bold;font-size:11px;white-space:nowrap}.sie label{font-size:11px;font-weight:bold;display:block;color:var(--text)}.sie input,.sie select{width:100%;padding:4px 6px;border:1px solid var(--border);border-radius:6px;margin-top:3px;color:var(--text);background:var(--surface);font:12px Arial,sans-serif;height:27px}.sie h3{font-size:14px;margin:0 0 4px;color:var(--text)}.sie table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed;min-width:760px}.sie th{background:var(--soft);font-size:12px;position:sticky;top:0;z-index:1;text-align:left}.sie td,.sie th{padding:3px 7px;border-bottom:1px solid var(--border);height:29px}.sie td input{min-width:0;padding:3px 5px;height:25px;text-align:right;border:1px solid transparent;background:transparent;border-radius:3px;margin:0}.sie td input:focus,.sie td input:hover{border-color:var(--accent);background:var(--surface)}.sie td:nth-child(n+4):nth-child(-n+7),.sie th:nth-child(n+4):nth-child(-n+7){text-align:right}.sie td:nth-child(2){font-weight:600;overflow-wrap:anywhere}.sie tbody tr:nth-child(even){background:var(--soft)}.sie tbody tr:hover{outline:1px solid var(--accent);outline-offset:-1px}.sie td button{padding:2px 8px}.sie .right{text-align:right}.sie .tablewrap{max-height:calc(100vh - 370px);min-height:260px;overflow:auto}.sie .theme{width:auto;margin:0}.sie .density{width:auto;margin:0}.sie .total div{display:flex;justify-content:space-between;padding:5px}.sie .grand{background:var(--soft);border-radius:7px;font-size:17px;font-weight:bold}.sie .flow-ribbon{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;align-items:center}.sie .flow-card{flex:1 0 auto;min-width:0;display:flex;align-items:center;gap:6px;padding:3px 8px;height:29px;border:1px solid var(--border);border-radius:4px;background:var(--surface);color:var(--text);white-space:nowrap;font-size:12px;line-height:18px}.sie .flow-card b{font-size:12px;background:var(--soft);padding:0 5px;border-radius:9px;line-height:18px;color:var(--accent)}.sie .flow-card small{display:inline;margin:0;font-size:11px;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sie .flow-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:3px 6px;font-size:12px}.sie .flow-actions button{padding:3px 8px;min-height:26px;line-height:18px}.sie .flow-stage{background:var(--soft);padding:3px 6px;border-radius:4px;font-weight:600;font-size:11px;white-space:nowrap}.sie .workspace{display:grid;grid-template-columns:250px minmax(0,1fr);gap:6px;align-items:start}.sie .order-side,.sie .order-main{min-width:0}.sie .order-side section{padding:9px}.sie .order-side .grid{display:grid;grid-template-columns:1fr;gap:6px}.sie .order-side .grid>div{min-width:0}.sie .order-side h3{padding:5px 0;border-bottom:1px solid var(--border);color:var(--accent);margin-bottom:8px}.sie .order-side .form-group,.sie .order-side .frappe-control{margin-bottom:0}.sie .order-side .form-control,.sie .order-side .input-with-feedback,.sie .order-side .control-input,.sie .order-side .control-input-wrapper,.sie .item-entry .form-control,.sie .item-entry .input-with-feedback{border:1px solid var(--border)!important;border-radius:6px!important;background:var(--surface)!important;color:var(--text)!important;box-shadow:none!important}.sie .order-side .form-control:focus,.sie .item-entry .form-control:focus{border-color:var(--accent)!important;outline:0!important}.sie .order-side .help-box{color:var(--text);opacity:.75}.sie .order-side input{height:28px}.sie .side-lower{margin-top:6px}.sie .remarks{margin-top:6px}.sie .remarks textarea{width:100%;min-height:58px;border:1px solid var(--border);border-radius:6px;padding:5px 7px;color:var(--text);background:var(--surface);font:12px Arial,sans-serif}.sie .order-main .item-entry{align-items:flex-end}.sie .order-main .item-entry>div{min-width:70px;flex:1}.sie .order-main .item-entry .item-link{flex:3;min-width:180px}.sie .order-main .item-entry button{margin-bottom:1px;min-height:28px}.sie .order-main .form-group,.sie .order-main .frappe-control{margin-bottom:0}.sie .meta{display:flex;gap:10px;align-items:center;margin-bottom:7px}.sie .meta h3{margin:0}.sie .meta input{width:200px;margin:0}.sie .order-main .total{max-width:420px;margin-left:auto}.sie .hide-side{grid-template-columns:minmax(0,1fr)}.sie .hide-side .order-side{display:none}.sie .result-ok,.sie .result-warn{padding:10px;border-radius:6px;margin:4px 0 10px;background:#dff4e5;color:#20583d}.sie .result-warn{background:#fff0d4;color:#81550c}.sie .result a{font-weight:bold;cursor:pointer;text-decoration:underline}.sie small{color:var(--text);opacity:.75}.sie.dense td{height:25px;padding:1px 7px}.sie.dense td input{height:22px}.sie.comfortable td{height:42px;padding:6px 7px}.sie .flow-card:focus-visible,.sie button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}@media(max-width:850px){.sie .workspace{grid-template-columns:1fr}.sie .order-side .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sie .tablewrap{max-height:400px}.sie .bottom{grid-template-columns:1fr}}@media(max-width:560px){.sie-crumb{padding:8px 10px}.sie-crumb span{display:none}.sie-main{padding:6px}.sie .bar{gap:4px}.sie .bar .spacer{display:none}.sie .bar button{padding:4px 6px}.sie .workspace{grid-template-columns:1fr}.sie .order-side .grid{grid-template-columns:1fr}.sie .order-main .item-entry{display:grid;grid-template-columns:1fr 1fr}.sie .order-main .item-entry .item-link{grid-column:1/-1}.sie .order-main .item-entry button{grid-column:1/-1}.sie .tablewrap{max-height:400px}.sie .total{max-width:none!important;width:100%}}
+
+.sie .invoice-list tr{cursor:pointer}.sie .invoice-list tbody tr:hover{background:var(--soft)}.sie .invoice-search{width:min(320px,35vw);margin:0}.sie .invoice-status{width:125px;margin:0}.sie .fbr-response{margin-top:8px}.sie .fbr-response summary{cursor:pointer;font-weight:600}.sie .fbr-response pre{max-height:280px;overflow:auto;white-space:pre-wrap;word-break:break-word;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:5px;padding:8px;margin-top:6px}.sie .bar .open-native,.sie .bar .send-fbr,.sie .bar .cancel-invoice,.sie .bar .return-invoice{display:none}
+
+/* Frappe controls render an outer wrapper and an inner input. Keep the border on
+   the wrapper only so the sidebar fields have a single crisp outline. */
+.sie .order-side .control-input-wrapper{border:1px solid var(--border)!important;border-radius:6px!important;background:var(--surface)!important;box-shadow:none!important;overflow:visible!important;position:relative}
+.sie .order-side .frappe-control:focus-within{position:relative;z-index:20}
+.sie .order-side .awesomplete>ul,.sie .order-side .link-field .link-results{z-index:1200}
+.sie .order-side .control-input-wrapper input,.sie .order-side .control-input-wrapper textarea,.sie .order-side .control-input-wrapper select,.sie .order-side .control-input-wrapper .form-control,.sie .order-side .control-input-wrapper .input-with-feedback,.sie .order-side .control-input-wrapper .control-input{border:0!important;border-radius:0!important;background:transparent!important;color:var(--text)!important;box-shadow:none!important;outline:0!important}
+.sie .order-side .control-input-wrapper:focus-within{border-color:var(--accent)!important;box-shadow:0 0 0 1px var(--accent)!important}
+.sie[data-theme] .order-side section,.sie[data-theme] .order-main section,.sie[data-theme] .bar,.sie[data-theme] .flow-actions,.sie[data-theme] .flow-ribbon,.sie[data-theme] .invoice-finder{color:var(--text)}
+.sie[data-theme] .order-side section,.sie[data-theme] .order-main section,.sie[data-theme] .bar,.sie[data-theme] .flow-actions,.sie[data-theme] .invoice-finder{background-color:var(--surface)}
+.sie[data-theme] .sie-crumb,.sie[data-theme] .flow-stage,.sie[data-theme] .pill,.sie[data-theme] .grand,.sie[data-theme] th,.sie[data-theme] tbody tr:nth-child(even){background-color:var(--soft)}
+.sie[data-theme] .sie-crumb,.sie[data-theme] section,.sie[data-theme] .flow-card,.sie[data-theme] .flow-actions,.sie[data-theme] .invoice-finder,.sie[data-theme] .order-side .control-input-wrapper{border-color:var(--border)!important}
+.sie[data-theme] button.primary{background-color:var(--accent);color:#fff}
+.sie[data-theme] .order-side h3{color:var(--accent);border-color:var(--border)}
+.sie-full-page .layout-main-section-wrapper{padding:0!important}
+.sie-full-page .layout-main-section{padding:0!important;width:100%!important;max-width:none!important}
+.sie{width:100%;min-height:calc(100vh - 48px)}
+.sie-main{padding:4px 8px}
+.sie .tablewrap{max-height:calc(100vh - 300px)}
+.sie .scroll .tablewrap table{min-width:1154px}
+.sie .scroll td{vertical-align:middle}
+.sie .scroll td:nth-child(2){text-align:left}
+.sie .scroll td input{width:100%;max-width:100%;text-align:right}
+.sie .scroll .edit-fbr-row,.sie .scroll .remove-row{padding:2px 6px;white-space:nowrap}
+.sie .fbr-item-editor{margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--soft)}
+.sie .fbr-item-editor>summary{font-size:12px;font-weight:700;color:var(--accent);cursor:pointer;padding:2px 0 7px}
+.sie .fbr-item-fields-grid{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:7px}
+.sie .fbr-item-fields-grid .form-group,.sie .fbr-item-fields-grid .frappe-control{min-width:0;margin:0}
+.sie .fbr-item-fields-grid .control-input-wrapper{overflow:visible!important}
+@media(max-width:900px){.sie .fbr-item-fields-grid{grid-template-columns:repeat(2,minmax(120px,1fr))}}
+@media(max-width:560px){.sie .fbr-item-fields-grid{grid-template-columns:1fr}}
+
+/* Compact Customer & Invoice sidebar controls */
+.sie .order-side section{padding:5px 7px;margin-bottom:3px}
+.sie .order-side h3{font-size:12px;line-height:15px;padding:2px 0;margin-bottom:4px}
+.sie .order-side .grid{gap:3px}
+.sie .order-side .grid.side-lower{margin-top:4px}
+.sie .order-side .form-group,.sie .order-side .frappe-control{margin-bottom:0!important}
+.sie .order-side .control-label,.sie .order-side label{font-size:10px!important;line-height:12px!important;margin:0 0 1px!important;padding:0!important}
+.sie .order-side .control-input-wrapper{min-height:24px;height:24px}
+.sie .order-side .control-input-wrapper input,.sie .order-side .control-input-wrapper textarea,.sie .order-side .control-input-wrapper select,.sie .order-side .control-input-wrapper .form-control,.sie .order-side .control-input-wrapper .input-with-feedback{height:22px!important;min-height:22px!important;padding:2px 5px!important;font-size:11px!important;line-height:16px!important}
+.sie .order-side .control-input-wrapper .link-btn{height:22px!important;min-height:22px!important}
+.sie .order-side .remarks{margin-top:4px}
+.sie .order-side .remarks textarea{min-height:42px}
+
+/* Keep the FBR item columns readable and place the close control beside its heading. */
+.sie .fbr-item-editor-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.sie .fbr-item-editor-head .fbr-item-summary{font-size:12px;font-weight:700;color:var(--accent)}
+.sie .fbr-item-editor-head .close-fbr-editor{width:26px;height:26px;padding:0;border:1px solid var(--border);border-radius:50%;font-size:18px;line-height:22px}
+.sie .scroll .edit-fbr-row,.sie .scroll .remove-row{min-width:28px}
+
+.sie .scroll .edit-fbr-row.is-open{width:26px;height:26px;padding:0;border:1px solid var(--border);border-radius:50%;font-size:18px;line-height:22px}
+
+
+
+
+
+/* Searchable, per-user item column layout editor */
+.sie .column-settings-panel{padding:8px;margin:0 0 7px;background:var(--soft)}
+.sie .column-settings-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:7px}
+.sie .column-settings-head strong{margin-right:auto;font-size:12px}
+.sie .column-settings-head input{width:min(260px,38vw);margin:0}
+.sie .column-settings-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:4px;max-height:260px;overflow:auto}
+.sie .column-setting-row{display:grid;grid-template-columns:minmax(85px,1fr) 90px 120px;align-items:center;gap:7px;padding:4px 6px;border:1px solid var(--border);border-radius:5px;background:var(--surface)}
+.sie .column-setting-row strong{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sie .column-setting-row label{font-size:10px;white-space:nowrap}
+.sie .column-setting-row input,.sie .column-setting-row select{width:100%;height:24px;margin:2px 0 0;padding:2px 4px}
+.sie .scroll table{table-layout:fixed}
+.sie .scroll th,.sie .scroll td{overflow:hidden;text-overflow:ellipsis}
+.sie .scroll th.column-item_code,.sie .scroll td.column-item_code{min-width:0;width:auto;text-align:left}
+.sie .scroll th.column-qty,.sie .scroll th.column-rate{text-align:center}
+.sie .scroll td.column-qty input,.sie .scroll td.column-rate input{text-align:center}
+.sie .scroll td.column-custom_item_description input{text-align:left}
+.sie .scroll td.column-custom_item_description{padding-left:4px;padding-right:4px}
+.sie .scroll th.column-__row,.sie .scroll td.column-__row,.sie .scroll th.column-__remove,.sie .scroll td.column-__remove{text-align:center;padding-left:2px;padding-right:2px}
+.sie .scroll td.column-__other,.sie .scroll th.column-__other{text-align:center;padding-left:2px;padding-right:2px}
+.sie .scroll th.column-__amount,.sie .scroll td.column-__amount,.sie .scroll th.column-__inclusive,.sie .scroll td.column-__inclusive,.sie .scroll th.column-__sales_tax,.sie .scroll td.column-__sales_tax{text-align:center}
+@media(max-width:560px){.sie .column-setting-row{grid-template-columns:minmax(70px,1fr) 74px 105px}.sie .column-settings-head input{width:100%}}
+
+/* Keep the column editor compact and floating above the item table. */
+.sie .scroll{position:relative}
+.sie .column-settings-panel[hidden]{display:none!important}
+.sie .column-settings-panel:not([hidden]){position:absolute;z-index:30;top:38px;right:8px;width:min(780px,calc(100% - 16px));max-height:min(68vh,620px);overflow:auto;margin:0;padding:9px;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.22)}
+.sie .column-settings-head{position:sticky;top:-9px;z-index:2;padding:2px 0 7px;background:var(--surface)}
+.sie .column-settings-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));max-height:none;overflow:visible}
+.sie .column-setting-row{grid-template-columns:minmax(90px,1fr) 82px 112px}
+.sie .column-setting-row input:focus,.sie .column-setting-row select:focus,.sie .column-settings-head input:focus{outline:2px solid var(--accent);outline-offset:1px}
+@media(max-width:560px){.sie .column-settings-panel:not([hidden]){position:fixed;top:12vh;left:8px;right:8px;width:auto;max-height:76vh}.sie .column-settings-list{grid-template-columns:1fr}.sie .column-settings-head{top:-9px}}
+
+/* Give each column editor control its own label line to prevent collisions. */
+.sie .column-settings-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:6px}
+.sie .column-setting-row{grid-template-columns:minmax(75px,1fr) 78px 112px;gap:8px;min-width:0;padding:6px 8px}
+.sie .column-setting-row label{display:grid;grid-template-rows:auto 25px;align-content:center;gap:3px;min-width:0;white-space:normal;font-size:10px;line-height:12px}
+.sie .column-setting-row input,.sie .column-setting-row select{display:block;min-width:0;width:100%;height:25px;margin:0;padding:2px 4px;font-size:11px}
+.sie .column-setting-row strong{min-width:0}
+@media(max-width:560px){.sie .column-settings-list{grid-template-columns:1fr}.sie .column-setting-row{grid-template-columns:minmax(70px,1fr) 74px 105px}}
+
+/* Keep compact FBR columns as readable as Qty and give descriptions more emphasis. */
+.sie .scroll th.column-custom_hs_code,.sie .scroll td.column-custom_hs_code,
+.sie .scroll th.column-custom_fbr_uom,.sie .scroll td.column-custom_fbr_uom{font-size:12px}
+.sie .scroll th.column-custom_item_description,.sie .scroll td.column-custom_item_description{font-size:13px}
+.sie .scroll td.column-custom_item_description input{font-size:13px}
+
+.sie .order-side section:first-child h3{font-size:13px;line-height:16px}
+
+/* Invoice identifiers sit beside the summary totals. */
+.sie .invoice-summary{display:grid;grid-template-columns:minmax(230px,.9fr) minmax(320px,1.1fr);gap:10px;align-items:stretch}
+.sie .invoice-codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+.sie .invoice-code-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:190px;padding:10px;border:1px solid var(--border);border-radius:7px;background:var(--surface);text-align:center}
+.sie .invoice-code-card strong{font-size:12px;color:var(--accent)}
+.sie .invoice-code-card img{display:block;max-width:100%;object-fit:contain;border:1px solid var(--border);border-radius:4px;background:#fff;padding:4px}
+.sie .fbr-invoice-qr{width:132px;height:132px}
+.sie .erp-invoice-barcode{width:100%;height:76px}
+.sie .invoice-code-card span{max-width:100%;font-size:10px;overflow-wrap:anywhere;opacity:.8}
+.sie .invoice-summary .total{width:100%;max-width:none;margin:0;align-self:stretch}
+.sie .invoice-summary .total h3{margin-bottom:6px}
+@media(max-width:760px){.sie .invoice-summary{grid-template-columns:1fr}.sie .invoice-codes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.sie .invoice-codes{grid-template-columns:1fr}.sie .invoice-code-card{min-height:160px}}
+
+.sie .tax-breakdown{display:block!important;margin:5px 0;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--soft)}
+.sie .tax-breakdown>strong{display:block;font-size:11px;margin-bottom:3px;color:var(--accent)}
+.sie .tax-breakdown>div{padding:2px 0!important;font-size:11px}
+.sie .tax-breakdown b{font-weight:600}
+.sie .tax-breakdown>div span{display:inline-flex;gap:4px;align-items:baseline}
+.sie .tax-breakdown>div small{font-size:10px;opacity:.8}
+
+/* Keep the totals compact and show the FBR mark beside its invoice identity. */
+.sie .invoice-summary{grid-template-columns:minmax(230px,1fr) minmax(260px,.78fr)}
+.sie .invoice-summary .total{min-width:0;padding:7px 9px}
+.sie .fbr-code-brand{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.sie .fbr-code-brand img{display:block;width:38px;height:38px;object-fit:contain;border:0;border-radius:0;background:transparent;padding:0}
+.sie .fbr-code-brand strong{font-size:12px;color:var(--accent)}
+@media(max-width:760px){.sie .invoice-summary{grid-template-columns:1fr}}
+.sie .order-side [data-field="taxes_and_charges"]{display:none!important}
+.sie .order-side section:first-child>.grid:not(.side-lower){grid-template-columns:repeat(2,minmax(0,1fr))}
+.sie .order-side section:first-child>.grid:not(.side-lower)>[data-field="company"],
+.sie .order-side section:first-child>.grid:not(.side-lower)>[data-field="customer"]{grid-column:1/-1}
+.sie .order-side [data-field="payment_terms_template"]{display:none!important}
+.sie .order-side h3{padding:5px 7px!important;border:0!important;border-radius:5px;background:var(--accent)!important;color:#fff!important}
+
+.sie .order-side section:first-child>.grid:not(.side-lower)>[data-field="tax_id"]{grid-column:1/-1}
+.sie .fbr-code-card{display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto;justify-items:center;align-content:center;column-gap:7px;row-gap:4px}
+.sie .fbr-code-card .fbr-code-brand{grid-column:1;grid-row:1/3;align-self:center;flex-direction:column;gap:5px}
+.sie .fbr-code-brand img{width:46px;height:46px}
+.sie .fbr-code-brand strong{font-size:10px}
+.sie .fbr-code-card .fbr-invoice-qr{grid-column:2;grid-row:1;width:124px;height:124px}
+.sie .fbr-code-card .fbr-code-number{grid-column:2;grid-row:2;text-align:center}
+.sie .fbr-code-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;justify-items:center;column-gap:3px}
+.sie .fbr-code-card .fbr-code-brand{grid-column:1/-1;grid-row:1;align-self:center;flex-direction:row;gap:6px;justify-content:center}
+.sie .fbr-code-brand img{width:58px;height:58px}
+.sie .fbr-code-brand strong{font-size:11px}
+.sie .fbr-code-card .fbr-invoice-qr{grid-column:1/-1;grid-row:2;width:150px;height:150px}
+.sie .fbr-code-card .fbr-code-number{grid-column:1/-1;grid-row:3}
+.sie .fbr-code-card.has-qr{grid-template-columns:62px minmax(0,1fr);grid-template-rows:auto auto;column-gap:4px}
+.sie .fbr-code-card.has-qr .fbr-code-brand{grid-column:1;grid-row:1/3;align-self:center;flex-direction:column;gap:3px}
+.sie .fbr-code-card.has-qr .fbr-invoice-qr{grid-column:2;grid-row:1;width:150px;height:150px}
+.sie .fbr-code-card.has-qr .fbr-code-number{grid-column:2;grid-row:2}
+/* Center the FBR logo and QR as an equal-size, close pair. */
+.sie .fbr-code-card:not(.has-qr) .fbr-code-brand{flex-direction:column;gap:4px}
+.sie .fbr-code-card:not(.has-qr) .fbr-code-brand img{width:150px;height:150px}
+.sie .fbr-code-card.has-qr{grid-template-columns:150px 150px;grid-template-rows:150px auto;justify-content:center;align-content:center;column-gap:6px;row-gap:4px}
+.sie .fbr-code-card.has-qr .fbr-code-brand{grid-column:1;grid-row:1;display:flex;width:150px;height:150px;align-items:center;justify-content:center;flex-direction:column;gap:0}
+.sie .fbr-code-card.has-qr .fbr-code-brand img{width:150px;height:150px}
+.sie .fbr-code-card.has-qr .fbr-code-brand strong{display:none}
+.sie .fbr-code-card.has-qr .fbr-invoice-qr{grid-column:2;grid-row:1;width:150px;height:150px}
+.sie .fbr-code-card.has-qr .fbr-code-number{grid-column:2;grid-row:2;width:150px}
+@media(max-width:560px){
+ .sie .fbr-code-card.has-qr{grid-template-columns:110px 110px;grid-template-rows:110px auto;column-gap:5px}
+ .sie .fbr-code-card.has-qr .fbr-code-brand,.sie .fbr-code-card.has-qr .fbr-code-brand img{width:110px;height:110px}
+ .sie .fbr-code-card.has-qr .fbr-invoice-qr{width:110px;height:110px}
+ .sie .fbr-code-card.has-qr .fbr-code-number{width:110px;font-size:9px}
+ .sie .fbr-code-card:not(.has-qr) .fbr-code-brand img{width:130px;height:130px}
+}

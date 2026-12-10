@@ -79,7 +79,16 @@ def get_fbr_taxation_custom_fields() -> dict:
 				"insert_after": "custom_fbr_default_retail_price",
 			},
 		],
-		"Sales Invoice Item": _item_snapshot_fields("custom_sale_type"),
+		"Sales Invoice Item": [
+			{
+				"fieldname": "custom_item_description",
+				"label": "Item Description",
+				"fieldtype": "Small Text",
+				"insert_after": "item_name",
+				"allow_on_submit": 1,
+			},
+			*_item_snapshot_fields("custom_sale_type"),
+		],
 		"POS Invoice Item": [
 			{
 				"fieldname": "custom_sale_type",

@@ -75,17 +75,10 @@ def get_desk_routes():
 
 def ensure_desk_navigation():
 	"""
-	Idempotent. Safe on v15 (no-op for v16-only entities) and v16.
-	Call from after_install / after_migrate.
+	Refresh the app icon without writing to the retired Workspace Sidebar archive.
+	The v16 module sidebar is synced from the standard sidebar JSON file.
 	"""
 	_ensure_workspace_fields()
-	if not has_v16_desk():
-		# Still refresh App launcher Desktop Icon link if schema supports it.
-		_ensure_desktop_icon()
-		frappe.db.commit()
-		return
-
-	_ensure_workspace_sidebar()
 	_ensure_desktop_icon()
 	frappe.db.commit()
 

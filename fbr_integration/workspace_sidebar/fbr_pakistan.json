@@ -32,6 +32,18 @@
   {
    "child": 1,
    "collapsible": 1,
+   "icon": "file-plus",
+   "indent": 1,
+   "keep_closed": 0,
+   "label": "Sales Invoice Entry",
+   "link_to": "sales-invoice-entry",
+   "link_type": "Page",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
    "icon": "",
    "indent": 1,
    "keep_closed": 0,

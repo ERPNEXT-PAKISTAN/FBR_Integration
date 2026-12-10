@@ -40,7 +40,11 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
-  }
+  },
+  { "read": 1, "role": "Accounts Manager" },
+  { "read": 1, "role": "Accounts User" },
+  { "read": 1, "role": "Sales Manager" },
+  { "read": 1, "role": "Sales User" }
  ],
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
