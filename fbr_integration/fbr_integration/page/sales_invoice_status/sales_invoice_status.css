@@ -40,7 +40,7 @@
 .fbr-sis .sis-view-label{font-size:11px;color:#6e6870;}
 .fbr-sis .sis-table-wrap{width:100%;overflow:auto;}
 .fbr-sis .sis-table{width:100%;min-width:970px;border-collapse:collapse;table-layout:auto;}
-.fbr-sis .sis-table thead th{height:34px;padding:0 12px;border-top:1px solid #eee; border-bottom:1px solid var(--sis-line);background:#faf9fa;text-align:left;white-space:nowrap;color:#79737a;font-size:10px;font-weight:700;letter-spacing:.015em;}
+.fbr-sis .sis-table thead th{height:34px;padding:0 12px;border-top:1px solid var(--sis-accent);border-bottom:1px solid var(--sis-accent);background:var(--sis-accent);text-align:left;white-space:nowrap;color:#fff;font-size:10px;font-weight:700;letter-spacing:.015em;}
 .fbr-sis .sis-table tbody tr{transition:background .12s ease;}
 .fbr-sis .sis-table tbody tr:hover{background:#fbf9fb;}
 .fbr-sis .sis-table tbody td{padding:10px 12px;border-bottom:1px solid #efedef;vertical-align:middle;color:#4e4950;font-size:11px;}
