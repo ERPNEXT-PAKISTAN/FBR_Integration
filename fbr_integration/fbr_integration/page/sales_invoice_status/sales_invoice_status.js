@@ -27,17 +27,27 @@ frappe.pages["sales-invoice-status"].on_page_load = function (wrapper) {
 					<div class="sis-date-filter"><input class="sis-from" type="date" aria-label="From date" title="From date"><span>to</span><input class="sis-to" type="date" aria-label="To date" title="To date"></div>
 					<button class="sis-refresh" aria-label="Refresh invoices" title="Refresh">↻</button>
 				</div>
-				<div class="sis-list-head"><div><strong>Invoice register</strong><span class="sis-result-count">Loading invoices…</span></div><div class="sis-list-tools"><span class="sis-view-label">☷ List</span></div></div>
-				<div class="sis-table-wrap"><table class="sis-table"><thead><tr><th>Invoice</th><th>Customer</th><th>Company</th><th>ERP status</th><th>Payment</th><th>FBR status</th><th>FBR invoice number</th><th class="sis-right">Total</th><th></th></tr></thead><tbody class="sis-rows"></tbody></table></div>
-				<div class="sis-empty" hidden><div class="sis-empty-icon">⌕</div><strong>No invoices found</strong><span>Try changing your filters or search terms.</span></div>
-				<div class="sis-list-foot"><span class="sis-range"></span><button class="sis-load-more" hidden>Load more</button></div>
+				<div class="sis-list-head"><div><strong class="sis-view-title">Invoice register</strong><span class="sis-result-count">Loading invoices…</span></div><div class="sis-view-switch" role="tablist" aria-label="Invoice views"><button class="active" data-view="table" role="tab" aria-selected="true">☷ Table</button><button data-view="charts" role="tab" aria-selected="false">▥ Charts</button></div></div>
+				<div class="sis-table-view">
+					<div class="sis-table-wrap"><table class="sis-table"><thead><tr><th>Invoice</th><th>Customer</th><th>Company</th><th>ERP status</th><th>Payment</th><th>FBR status</th><th>FBR invoice number</th><th class="sis-right">Total</th><th></th></tr></thead><tbody class="sis-rows"></tbody></table></div>
+					<div class="sis-empty" hidden><div class="sis-empty-icon">⌕</div><strong>No invoices found</strong><span>Try changing your filters or search terms.</span></div>
+					<div class="sis-list-foot"><span class="sis-range"></span><button class="sis-load-more" hidden>Load more</button></div>
+				</div>
+				<div class="sis-chart-view" hidden>
+					<div class="sis-chart-grid">
+						<section class="sis-chart-card sis-chart-wide"><div class="sis-chart-title"><strong>Monthly invoice volume</strong><span>Submitted, draft, and cancelled invoices by posting month · latest 12 months by default</span></div><div id="sis_monthly_chart" class="sis-chart"></div></section>
+						<section class="sis-chart-card"><div class="sis-chart-title"><strong>ERP invoice lifecycle</strong><span>Draft, submitted, and cancelled invoices in the current scope</span></div><div id="sis_erp_chart" class="sis-chart sis-chart-donut"></div></section>
+						<section class="sis-chart-card"><div class="sis-chart-title"><strong>FBR submission health</strong><span>Accepted, pending, failed, and other submitted invoices</span></div><div id="sis_fbr_chart" class="sis-chart sis-chart-donut"></div></section>
+						<section class="sis-chart-card"><div class="sis-chart-title"><strong>Payment status</strong><span>Submitted invoices grouped by collection state</span></div><div id="sis_payment_chart" class="sis-chart sis-chart-donut"></div></section>
+					</div>
+				</div>
 			</section>
 			<div class="sis-toast" role="status" aria-live="polite"></div>
 		</div>`);
 
 	const root = $(page.body);
 	const api = "fbr_integration.fbr_integration.page.sales_invoice_status.sales_invoice_status.get_sales_invoice_status_data";
-	const state = { start: 0, rows: [], hasMore: false, loading: false, debounce: null, quickFilter: "all" };
+	const state = { start: 0, rows: [], hasMore: false, loading: false, debounce: null, quickFilter: "all", view: "table", charts: null };
 
 	function escapeHTML(value) {
 		return String(value == null ? "" : value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
@@ -99,6 +109,66 @@ frappe.pages["sales-invoice-status"].on_page_load = function (wrapper) {
 		});
 	}
 
+	function drawChart(selector, config, emptyMessage) {
+		const node = root.find(selector)[0];
+		if (!node) return;
+		node.innerHTML = "";
+		const values = (config.data?.datasets || []).flatMap((dataset) => dataset.values || []);
+		if (!values.length || values.every((value) => Number(value || 0) === 0)) {
+			node.innerHTML = `<div class="sis-chart-empty">${escapeHTML(emptyMessage)}</div>`;
+			return;
+		}
+		if (typeof frappe.Chart === "undefined") {
+			node.innerHTML = '<div class="sis-chart-empty">Charts are unavailable in this Desk session.</div>';
+			return;
+		}
+		try {
+			new frappe.Chart(node, config);
+		} catch (error) {
+			console.error("Could not render Sales Invoice Status chart", error);
+			node.innerHTML = '<div class="sis-chart-empty">Unable to render this chart.</div>';
+		}
+	}
+
+	function renderCharts(charts) {
+		if (!charts || state.view !== "charts") return;
+		drawChart("#sis_monthly_chart", {
+			type: "bar", height: 270, showLegend: 1,
+			colors: ["#714b67", "#b79bad", "#d6d2d5"],
+			data: { labels: charts.monthly_invoices?.labels || [], datasets: charts.monthly_invoices?.datasets || [] },
+			barOptions: { spaceRatio: 0.38 },
+			axisOptions: { xAxisMode: "tick", yAxisMode: "span", xIsSeries: 1 },
+		}, "No invoice activity in this date scope.");
+		drawChart("#sis_erp_chart", {
+			type: "pie", height: 245, showLegend: 1,
+			colors: ["#9b8d98", "#714b67", "#d6d2d5"],
+			data: { labels: charts.erp_status?.labels || [], datasets: [{ values: charts.erp_status?.values || [] }] },
+		}, "No invoices in this scope.");
+		drawChart("#sis_fbr_chart", {
+			type: "pie", height: 245, showLegend: 1,
+			colors: ["#18864b", "#d29433", "#c44242", "#b6b1b6"],
+			data: { labels: charts.fbr_status?.labels || [], datasets: [{ values: charts.fbr_status?.values || [] }] },
+		}, "No submitted invoices in this scope.");
+		drawChart("#sis_payment_chart", {
+			type: "pie", height: 245, showLegend: 1,
+			colors: ["#18864b", "#4f82b5", "#d29433", "#c44242", "#b6b1b6"],
+			data: { labels: charts.payment_status?.labels || [], datasets: [{ values: charts.payment_status?.values || [] }] },
+		}, "No submitted invoices in this scope.");
+	}
+
+	function setView(view) {
+		state.view = view === "charts" ? "charts" : "table";
+		const showingCharts = state.view === "charts";
+		root.find(".sis-table-view").prop("hidden", showingCharts);
+		root.find(".sis-chart-view").prop("hidden", !showingCharts);
+		root.find(".sis-view-title").text(showingCharts ? "Sales and status analysis" : "Invoice register");
+		root.find(".sis-view-switch button").each(function () {
+			const active = $(this).data("view") === state.view;
+			$(this).toggleClass("active", active).attr("aria-selected", active ? "true" : "false");
+		});
+		if (showingCharts && state.charts) renderCharts(state.charts);
+	}
+
 	function activeFilters() {
 		const filter = { search: root.find(".sis-search").val() || "", company: root.find(".sis-company").val() || "", from_date: root.find(".sis-from").val() || "", to_date: root.find(".sis-to").val() || "" };
 		if (state.quickFilter === "draft") filter.docstatus = "0";
@@ -130,10 +200,12 @@ frappe.pages["sales-invoice-status"].on_page_load = function (wrapper) {
 				state.loading = false;
 				if (!response.message) return;
 				const data = response.message;
+				state.charts = data.charts || null;
 				state.rows = append ? state.rows.concat(data.rows || []) : (data.rows || []);
 				state.hasMore = !!data.has_more;
 				state.start = state.rows.length;
 				applySummary(data.summary || {});
+				renderCharts(state.charts);
 				root.find(".sis-rows").html(state.rows.map(renderRow).join(""));
 				const resultLabel = `${Number(data.matching_count || 0).toLocaleString()} invoice${Number(data.matching_count || 0) === 1 ? "" : "s"}`;
 				root.find(".sis-result-count").text(resultLabel);
@@ -162,6 +234,7 @@ frappe.pages["sales-invoice-status"].on_page_load = function (wrapper) {
 	}
 
 	root.on("click", ".sis-new", () => frappe.set_route("sales-invoice-entry"));
+	root.on("click", ".sis-view-switch button", function () { setView($(this).data("view")); });
 	root.on("click", ".sis-refresh", () => refresh(false));
 	root.on("click", ".sis-load-more", () => { if (state.hasMore) refresh(true); });
 	root.on("click", ".sis-kpi", function () {

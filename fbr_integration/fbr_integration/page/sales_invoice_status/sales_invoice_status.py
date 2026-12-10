@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import frappe
-from frappe.utils import cint, getdate
+from frappe.utils import add_months, cint, getdate, nowdate
 
 
 def _require_invoice_read():
@@ -63,6 +63,91 @@ def _search_filters(search):
 	if _has_field("custom_fbr_invoice_no"):
 		fields.append("custom_fbr_invoice_no")
 	return [["Sales Invoice", field, "like", pattern] for field in fields]
+
+
+def _chart_data(base_filters, search_filters, from_date=None, to_date=None, summary=None):
+	"""Build small, permission-aware aggregates for the Charts view."""
+	current_month = getdate(nowdate()).replace(day=1)
+	trend_end = getdate(to_date).replace(day=1) if to_date else current_month
+	trend_filters = list(base_filters)
+	if not from_date:
+		trend_filters.append(["Sales Invoice", "posting_date", ">=", add_months(trend_end, -11)])
+	if not to_date:
+		trend_filters.append(["Sales Invoice", "posting_date", "<=", getdate(nowdate())])
+	monthly_rows = frappe.get_list(
+		"Sales Invoice",
+		filters=trend_filters,
+		or_filters=search_filters,
+		fields=["posting_date", "docstatus", {"COUNT": "name", "as": "count"}],
+		group_by="posting_date, docstatus",
+		order_by="posting_date asc",
+		page_length=20000,
+	)
+	by_month = {}
+	for row in monthly_rows:
+		if not row.posting_date:
+			continue
+		month = getdate(row.posting_date).replace(day=1)
+		key = month.strftime("%Y-%m")
+		if key not in by_month:
+			by_month[key] = {"draft": 0, "submitted": 0, "cancelled": 0}
+		status = {0: "draft", 1: "submitted", 2: "cancelled"}.get(cint(row.docstatus))
+		if status:
+			by_month[key][status] += cint(row.count)
+
+	if from_date:
+		cursor = getdate(from_date).replace(day=1)
+	else:
+		cursor = add_months(trend_end, -11)
+	last = getdate(to_date).replace(day=1) if to_date else getdate(nowdate()).replace(day=1)
+	labels, drafts, submitted, cancelled = [], [], [], []
+	while cursor <= last:
+		key = cursor.strftime("%Y-%m")
+		month_data = by_month.get(key, {})
+		labels.append(cursor.strftime("%b %Y"))
+		drafts.append(month_data.get("draft", 0))
+		submitted.append(month_data.get("submitted", 0))
+		cancelled.append(month_data.get("cancelled", 0))
+		cursor = add_months(cursor, 1)
+	payment_rows = frappe.get_list(
+		"Sales Invoice",
+		filters=base_filters + [["Sales Invoice", "docstatus", "=", 1]],
+		or_filters=search_filters,
+		fields=["status", {"COUNT": "name", "as": "count"}],
+		group_by="status",
+		order_by="status asc",
+		page_length=100,
+	)
+
+	summary = summary or {}
+	fbr_counts = [
+		cint(summary.get("fbr_success")),
+		cint(summary.get("fbr_pending")),
+		cint(summary.get("fbr_failed")),
+	]
+	other_fbr = max(cint(summary.get("submitted")) - sum(fbr_counts), 0)
+	return {
+		"monthly_invoices": {
+			"labels": labels,
+			"datasets": [
+				{"name": "Submitted", "values": submitted},
+				{"name": "Draft", "values": drafts},
+				{"name": "Cancelled", "values": cancelled},
+			],
+		},
+		"erp_status": {
+			"labels": ["Draft", "Submitted", "Cancelled"],
+			"values": [cint(summary.get("draft")), cint(summary.get("submitted")), cint(summary.get("cancelled"))],
+		},
+		"fbr_status": {
+			"labels": ["Accepted", "Pending", "Failed", "Other"],
+			"values": fbr_counts + [other_fbr],
+		},
+		"payment_status": {
+			"labels": [row.status or "Unspecified" for row in payment_rows],
+			"values": [cint(row.count) for row in payment_rows],
+		},
+	}
 
 
 @frappe.whitelist()
@@ -135,6 +220,7 @@ def get_sales_invoice_status_data(
 	matching_count = _count(filters, search_filters)
 	return {
 		"summary": summary,
+		"charts": _chart_data(base, search_filters, from_date, to_date, summary),
 		"rows": rows,
 		"start": start,
 		"page_length": page_length,
