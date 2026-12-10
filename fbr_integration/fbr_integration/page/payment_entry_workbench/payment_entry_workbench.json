@@ -1,0 +1,32 @@
+{
+ "doctype": "Page",
+ "name": "fbr-payment-entry",
+ "page_name": "fbr-payment-entry",
+ "title": "Payment Entry",
+ "module": "FBR Integration",
+ "standard": "Yes",
+ "system_page": 0,
+ "roles": [
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "Purchase User"
+  },
+  {
+   "role": "Purchase Manager"
+  },
+  {
+   "role": "HR User"
+  },
+  {
+   "role": "HR Manager"
+  },
+  {
+   "role": "System Manager"
+  }
+ ]
+}

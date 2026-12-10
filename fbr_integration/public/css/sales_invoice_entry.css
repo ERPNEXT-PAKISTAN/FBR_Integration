@@ -174,3 +174,10 @@
  .sie .fbr-code-card.has-qr .fbr-code-number{width:110px;font-size:9px}
  .sie .fbr-code-card:not(.has-qr) .fbr-code-brand img{width:130px;height:130px}
 }
+.sie.finance-entry .invoice-summary{grid-template-columns:minmax(0,1fr)}
+.sie.finance-entry .finance-header-grid{grid-template-columns:minmax(0,1fr)!important}
+.sie .finance-rows .control-label{display:none!important}
+.sie .finance-rows td{vertical-align:top;padding:3px}
+.sie .finance-rows td .form-group,.sie .finance-rows td .frappe-control{min-width:105px}
+.sie .finance-remove-heading,.sie .finance-remove-cell{width:38px;text-align:center}
+.sie .finance-entry .summary-party-row{overflow-wrap:anywhere}

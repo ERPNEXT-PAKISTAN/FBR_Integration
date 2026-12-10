@@ -17,6 +17,7 @@ from fbr_integration.tax_masters import tax_masters_missing
 from fbr_integration.tax_withholding_sync import sync_withholding
 from fbr_integration.xpos_bridge import sync_xpos_print_formats
 from fbr_integration.workspace_pos import ensure_pos_workspace_links
+from fbr_integration.workspace_finance_entry import ensure_finance_entry_workspace_links
 
 # Bump when fixture/sync logic changes and a full resync is required.
 FBR_SYNC_VERSION = "2026.12.02"
@@ -32,6 +33,7 @@ def run_after_migrate():
 	sync_print_formats()
 	sync_xpos_print_formats()
 	ensure_pos_workspace_links()
+	ensure_finance_entry_workspace_links()
 	sync_pos_invoice_fbr_fields()
 	sync_fbr_taxation_fields()
 	sync_fbr_taxation_masters()
