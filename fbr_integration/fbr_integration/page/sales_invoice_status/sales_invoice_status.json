@@ -1,0 +1,37 @@
+{
+ "content": null,
+ "creation": "2026-12-11 03:28:06.352752",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-12-11 03:31:41.640075",
+ "modified_by": "Administrator",
+ "module": "FBR Integration",
+ "name": "sales-invoice-status",
+ "owner": "Administrator",
+ "page_name": "sales-invoice-status",
+ "roles": [
+  {
+   "role": "Sales User"
+  },
+  {
+   "role": "Sales Manager"
+  },
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "script": null,
+ "shared_page": 0,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Sales Invoice Status",
+ "type": ""
+}

@@ -13,12 +13,24 @@ ZERO_RATE_OFFICIAL = "Goods at Zero-Rate"
 READ_ROLES = (
 	"Accounts Manager",
 	"Accounts User",
+	"Purchase Manager",
+	"Purchase User",
 	"Sales Manager",
 	"Sales User",
 	"Stock Manager",
 	"Stock User",
 )
-LINK_DOCTYPES = ("Sale Type", "HS Code", "FBR UOM", "SRO Schedule No", "SRO Item SNo")
+LINK_DOCTYPES = (
+	"FBR UOM",
+	"Buyer Province",
+	"HS Code",
+	"Invoice Type",
+	"SRO Item SNo",
+	"SRO Schedule No",
+	"Sale Type",
+	"Scenario ID",
+	"Tax Payer Type",
+)
 
 
 def _sale_type_fixture_rows():
@@ -262,25 +274,20 @@ def _ensure_read_permissions():
 		if not frappe.db.exists("DocType", doctype):
 			continue
 		doc = frappe.get_doc("DocType", doctype)
-		existing = {row.role for row in doc.permissions}
+		existing = {row.role: row for row in doc.permissions}
 		changed = False
 		for role in READ_ROLES:
-			if role in existing:
-				continue
-			doc.append(
-				"permissions",
-				{
-					"role": role,
-					"read": 1,
-					"report": 1,
-					"export": 1,
-					"print": 1,
-					"email": 1,
-				},
-			)
-			changed = True
+			permission = existing.get(role)
+			if not permission:
+				permission = doc.append("permissions", {"role": role})
+				changed = True
+			for key in ("read", "report", "export", "print", "email"):
+				if not permission.get(key):
+					permission.set(key, 1)
+					changed = True
 		if changed:
 			doc.save(ignore_permissions=True)
+		frappe.clear_cache(doctype=doctype)
 
 
 def execute():
