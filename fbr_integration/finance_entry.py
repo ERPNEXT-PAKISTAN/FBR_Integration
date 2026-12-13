@@ -16,8 +16,8 @@ SCHEMAS = {
     },
     "Payment Entry": {
         "table": "references",
-        "headers": ("company", "payment_type", "posting_date", "mode_of_payment", "party_type", "party", "paid_from", "paid_to", "paid_amount", "received_amount", "reference_no", "reference_date", "remarks"),
-        "rows": ("reference_doctype", "reference_name", "allocated_amount"),
+        "headers": ("company", "payment_type", "posting_date", "mode_of_payment", "party_type", "party", "party_name", "bank_account", "party_bank_account", "paid_from", "paid_from_account_type", "paid_to", "paid_to_account_type", "paid_from_account_currency", "paid_to_account_currency", "paid_amount", "received_amount", "source_exchange_rate", "target_exchange_rate", "total_allocated_amount", "unallocated_amount", "reference_no", "reference_date", "remarks"),
+        "rows": ("reference_doctype", "reference_name", "due_date", "total_amount", "outstanding_amount", "allocated_amount", "exchange_rate", "account", "bill_no"),
         "party_field": "party",
         "total_field": "paid_amount",
     },

@@ -198,4 +198,7 @@
 .sie .finance-entry.purchase-invoice-entry .finance-header-field.field-credit_to{display:none!important}
 .sie .finance-entry.purchase-invoice-entry:not(.purchase-stock-enabled) .finance-header-field.field-set_warehouse,
 .sie .finance-entry.purchase-invoice-entry:not(.purchase-stock-enabled) .finance-detail-field.field-warehouse{display:none!important}
+.sie .finance-entry.payment-entry-page .finance-header-field.finance-hidden-field{display:none!important}
+.sie .finance-entry.payment-entry-page .finance-header-field.field-party_name{display:none!important}
+.sie .finance-entry.payment-entry-page .finance-reference-grid .form-group,.sie .finance-entry.payment-entry-page .finance-reference-grid .frappe-control{min-width:120px}
 @media(max-width:760px){.sie .finance-entry .finance-detail-grid{grid-template-columns:repeat(2,minmax(120px,1fr))}}
