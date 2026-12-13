@@ -181,3 +181,13 @@
 .sie .finance-rows td .form-group,.sie .finance-rows td .frappe-control{min-width:105px}
 .sie .finance-remove-heading,.sie .finance-remove-cell{width:38px;text-align:center}
 .sie .finance-entry .summary-party-row{overflow-wrap:anywhere}
+.sie .finance-entry .finance-rows th{text-align:center}
+.sie .finance-entry .finance-rows .finance-line-amount{text-align:right;vertical-align:middle;font-weight:600;white-space:nowrap}
+.sie .finance-entry .finance-rows .finance-detail-toggle{text-align:center;vertical-align:middle}
+.sie .finance-entry .open-finance-details{border:1px solid var(--border-color);border-radius:5px;background:var(--control-bg);color:var(--text-color);padding:4px 9px;white-space:nowrap}
+.sie .finance-entry .finance-detail-row>td{padding:8px 10px;background:var(--subtle-fg);border-top:1px solid var(--border-color)}
+.sie .finance-entry .finance-detail-panel>strong{display:block;margin-bottom:7px}
+.sie .finance-entry .finance-detail-grid{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:7px}
+.sie .finance-entry .finance-detail-field{min-width:0}
+.sie .finance-entry .finance-detail-field .form-group,.sie .finance-entry .finance-detail-field .frappe-control{min-width:0!important}
+@media(max-width:760px){.sie .finance-entry .finance-detail-grid{grid-template-columns:repeat(2,minmax(120px,1fr))}}
