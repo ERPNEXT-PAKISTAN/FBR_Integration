@@ -190,4 +190,12 @@
 .sie .finance-entry .finance-detail-grid{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:7px}
 .sie .finance-entry .finance-detail-field{min-width:0}
 .sie .finance-entry .finance-detail-field .form-group,.sie .finance-entry .finance-detail-field .frappe-control{min-width:0!important}
+.sie .finance-entry.purchase-invoice-entry .finance-header-field.field-currency,
+.sie .finance-entry.purchase-invoice-entry .finance-header-field.field-conversion_rate,
+.sie .finance-entry.purchase-invoice-entry .finance-header-field.field-buying_price_list,
+.sie .finance-entry.purchase-invoice-entry .finance-header-field.field-price_list_currency,
+.sie .finance-entry.purchase-invoice-entry .finance-header-field.field-plc_conversion_rate,
+.sie .finance-entry.purchase-invoice-entry .finance-header-field.field-credit_to{display:none!important}
+.sie .finance-entry.purchase-invoice-entry:not(.purchase-stock-enabled) .finance-header-field.field-set_warehouse,
+.sie .finance-entry.purchase-invoice-entry:not(.purchase-stock-enabled) .finance-detail-field.field-warehouse{display:none!important}
 @media(max-width:760px){.sie .finance-entry .finance-detail-grid{grid-template-columns:repeat(2,minmax(120px,1fr))}}

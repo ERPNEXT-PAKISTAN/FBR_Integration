@@ -9,7 +9,7 @@ from frappe.utils import cint, flt
 SCHEMAS = {
     "Purchase Invoice": {
         "table": "items",
-        "headers": ("company", "supplier", "posting_date", "due_date", "bill_no", "bill_date", "currency", "set_warehouse", "taxes_and_charges", "update_stock", "remarks"),
+        "headers": ("company", "supplier", "posting_date", "due_date", "bill_no", "bill_date", "currency", "conversion_rate", "buying_price_list", "price_list_currency", "plc_conversion_rate", "credit_to", "set_warehouse", "taxes_and_charges", "update_stock", "remarks"),
         "rows": ("item_code", "qty", "uom", "rate", "warehouse", "expense_account", "cost_center", "description"),
         "party_field": "supplier",
         "total_field": "grand_total",
