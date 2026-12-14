@@ -8,6 +8,7 @@ HEADER_FIELDS = (
 	"posting_date",
 	"due_date",
 	"selling_price_list",
+	"update_stock",
 	"set_warehouse",
 	"currency",
 	"taxes_and_charges",

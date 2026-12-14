@@ -209,3 +209,5 @@
 .sie .erp-status-pill[data-state="cancelled"],.sie .fbr-status-pill[data-state="neutral"]{--status-color:#687386;color:var(--status-color);background:color-mix(in srgb,var(--status-color) 9%,var(--surface));border-color:color-mix(in srgb,var(--status-color) 28%,var(--border))}
 .sie .fbr-status-pill[data-state="failed"]{--status-color:#c0392b;color:var(--status-color);background:color-mix(in srgb,var(--status-color) 12%,var(--surface));border-color:color-mix(in srgb,var(--status-color) 35%,var(--border))}
 .sie .status-mark{font-size:13px;font-weight:800;line-height:1}
+.sie .order-side .stock-warehouse-settings{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:end}
+.sie .order-side .stock-warehouse-settings .frappe-control{min-width:0}
