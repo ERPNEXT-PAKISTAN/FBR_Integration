@@ -86,6 +86,11 @@ def _child_rows_changed(old_rows, new_rows, fields):
 
 def validate_tax_edit_after_submit(doc, method=None):
 	"""An invoice already accepted by FBR must be corrected through FBR's process."""
+	# This guard protects submitted invoices only. Drafts can legitimately replace
+	# their child rows when the custom entry page saves them again before submit.
+	if doc.doctype != "Sales Invoice" or doc.docstatus != 1:
+		return
+
 	before = doc.get_doc_before_save()
 	if before:
 		old_names = {row.name for row in before.get("items") or []}
