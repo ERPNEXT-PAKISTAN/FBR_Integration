@@ -202,3 +202,10 @@
 .sie .finance-entry.payment-entry-page .finance-header-field.field-party_name{display:none!important}
 .sie .finance-entry.payment-entry-page .finance-reference-grid .form-group,.sie .finance-entry.payment-entry-page .finance-reference-grid .frappe-control{min-width:120px}
 @media(max-width:760px){.sie .finance-entry .finance-detail-grid{grid-template-columns:repeat(2,minmax(120px,1fr))}}
+
+.sie .erp-status-pill,.sie .fbr-status-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);line-height:18px}
+.sie .erp-status-pill[data-state="draft"],.sie .fbr-status-pill[data-state="pending"]{--status-color:#b7791f;color:var(--status-color);background:color-mix(in srgb,var(--status-color) 12%,var(--surface));border-color:color-mix(in srgb,var(--status-color) 35%,var(--border))}
+.sie .erp-status-pill[data-state="submitted"],.sie .fbr-status-pill[data-state="success"]{--status-color:#16864c;color:var(--status-color);background:color-mix(in srgb,var(--status-color) 12%,var(--surface));border-color:color-mix(in srgb,var(--status-color) 35%,var(--border))}
+.sie .erp-status-pill[data-state="cancelled"],.sie .fbr-status-pill[data-state="neutral"]{--status-color:#687386;color:var(--status-color);background:color-mix(in srgb,var(--status-color) 9%,var(--surface));border-color:color-mix(in srgb,var(--status-color) 28%,var(--border))}
+.sie .fbr-status-pill[data-state="failed"]{--status-color:#c0392b;color:var(--status-color);background:color-mix(in srgb,var(--status-color) 12%,var(--surface));border-color:color-mix(in srgb,var(--status-color) 35%,var(--border))}
+.sie .status-mark{font-size:13px;font-weight:800;line-height:1}
