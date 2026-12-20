@@ -198,8 +198,7 @@
 .sie .finance-entry.purchase-invoice-entry .finance-header-field.field-credit_to{display:none!important}
 .sie .finance-entry.purchase-invoice-entry:not(.purchase-stock-enabled) .finance-header-field.field-set_warehouse,
 .sie .finance-entry.purchase-invoice-entry:not(.purchase-stock-enabled) .finance-detail-field.field-warehouse{display:none!important}
-.sie .finance-entry.payment-entry-page .finance-header-field.finance-hidden-field{display:none!important}
-.sie .finance-entry.payment-entry-page .finance-header-field.field-party_name{display:none!important}
+.sie.finance-entry.payment-entry-page .finance-header-field.finance-hidden-field{display:none!important}
 .sie .finance-entry.payment-entry-page .finance-reference-grid .form-group,.sie .finance-entry.payment-entry-page .finance-reference-grid .frappe-control{min-width:120px}
 @media(max-width:760px){.sie .finance-entry .finance-detail-grid{grid-template-columns:repeat(2,minmax(120px,1fr))}}
 
@@ -211,3 +210,37 @@
 .sie .status-mark{font-size:13px;font-weight:800;line-height:1}
 .sie .order-side .stock-warehouse-settings{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:end}
 .sie .order-side .stock-warehouse-settings .frappe-control{min-width:0}
+
+.sie.finance-entry .payment-party-section{margin-bottom:8px}
+.sie.finance-entry .payment-party-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end}
+.sie.finance-entry .payment-party-grid>.finance-header-field{min-width:0}
+@media(max-width:850px){.sie.finance-entry .payment-party-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sie.finance-entry .payment-party-grid{grid-template-columns:1fr}}
+
+.sie.finance-entry.payment-entry-page .order-side .control-label,
+.sie.finance-entry.payment-entry-page .order-side label{font-size:13px!important;line-height:17px!important;margin-bottom:3px!important}
+.sie.finance-entry.payment-entry-page .order-side .control-input-wrapper{height:32px;min-height:32px}
+.sie.finance-entry.payment-entry-page .order-side .control-input-wrapper input,
+.sie.finance-entry.payment-entry-page .order-side .control-input-wrapper textarea,
+.sie.finance-entry.payment-entry-page .order-side .control-input-wrapper select,
+.sie.finance-entry.payment-entry-page .order-side .control-input-wrapper .form-control,
+.sie.finance-entry.payment-entry-page .order-side .control-input-wrapper .input-with-feedback,
+.sie.finance-entry.payment-entry-page .order-side input,
+.sie.finance-entry.payment-entry-page .order-side select,
+.sie.finance-entry.payment-entry-page .order-side textarea{font-size:14px!important;line-height:20px!important;height:30px!important;min-height:30px!important;padding:4px 7px!important}
+.sie.finance-entry.payment-entry-page .order-side .control-input-wrapper .link-btn{height:30px!important;min-height:30px!important}
+.sie.finance-entry.payment-entry-page .order-side .form-group,
+.sie.finance-entry.payment-entry-page .order-side .frappe-control{margin-bottom:4px!important}
+
+.sie.finance-entry.payment-entry-page .payment-party-section>.meta h3{font-size:16px;line-height:21px;font-weight:700;margin:0}
+.sie.finance-entry.payment-entry-page .payment-party-grid .control-label,
+.sie.finance-entry.payment-entry-page .payment-party-grid label{font-size:13px!important;line-height:17px!important;margin-bottom:3px!important}
+.sie.finance-entry.payment-entry-page .payment-party-grid .control-input-wrapper{min-height:34px;height:34px}
+.sie.finance-entry.payment-entry-page .payment-party-grid .control-input-wrapper input,
+.sie.finance-entry.payment-entry-page .payment-party-grid .control-input-wrapper select,
+.sie.finance-entry.payment-entry-page .payment-party-grid .control-input-wrapper .form-control,
+.sie.finance-entry.payment-entry-page .payment-party-grid .control-input-wrapper .input-with-feedback,
+.sie.finance-entry.payment-entry-page .payment-party-grid input,
+.sie.finance-entry.payment-entry-page .payment-party-grid select{font-size:15px!important;line-height:21px!important;height:32px!important;min-height:32px!important;padding:5px 8px!important}
+.sie.finance-entry.payment-entry-page .payment-party-grid .control-input-wrapper .link-btn{height:32px!important;min-height:32px!important}
+.sie.finance-entry.payment-entry-page .payment-party-grid .field-payment_type .select-icon{top:0!important;bottom:0!important;right:10px!important;display:flex;align-items:center}

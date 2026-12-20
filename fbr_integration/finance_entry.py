@@ -100,7 +100,10 @@ def get_document_list(doctype: str, search: str | None = None, limit: int = 50):
         or_filters = [[doctype, field, "like", f"%{search}%"] for field in fields]
     else:
         or_filters = None
-    docs = frappe.get_list(doctype, filters=filters, or_filters=or_filters, fields=["name", "docstatus", "posting_date", "currency", schema["total_field"], schema["party_field"]], order_by="modified desc", page_length=min(max(cint(limit) or 50, 1), 100))
+    fields = ["name", "docstatus", "posting_date", "currency", schema["total_field"], schema["party_field"]]
+    if doctype == "Payment Entry":
+        fields.append("mode_of_payment")
+    docs = frappe.get_list(doctype, filters=filters, or_filters=or_filters, fields=fields, order_by="modified desc", page_length=min(max(cint(limit) or 50, 1), 100))
     return docs
 
 
