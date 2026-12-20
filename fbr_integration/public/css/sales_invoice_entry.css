@@ -190,16 +190,17 @@
 .sie .finance-entry .finance-detail-grid{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:7px}
 .sie .finance-entry .finance-detail-field{min-width:0}
 .sie .finance-entry .finance-detail-field .form-group,.sie .finance-entry .finance-detail-field .frappe-control{min-width:0!important}
-.sie .finance-entry.purchase-invoice-entry .finance-header-field.field-currency,
-.sie .finance-entry.purchase-invoice-entry .finance-header-field.field-conversion_rate,
-.sie .finance-entry.purchase-invoice-entry .finance-header-field.field-buying_price_list,
-.sie .finance-entry.purchase-invoice-entry .finance-header-field.field-price_list_currency,
-.sie .finance-entry.purchase-invoice-entry .finance-header-field.field-plc_conversion_rate,
-.sie .finance-entry.purchase-invoice-entry .finance-header-field.field-credit_to{display:none!important}
-.sie .finance-entry.purchase-invoice-entry:not(.purchase-stock-enabled) .finance-header-field.field-set_warehouse,
-.sie .finance-entry.purchase-invoice-entry:not(.purchase-stock-enabled) .finance-detail-field.field-warehouse{display:none!important}
+.sie.finance-entry.purchase-invoice-entry .finance-header-field.field-currency,
+.sie.finance-entry.purchase-invoice-entry .finance-header-field.field-conversion_rate,
+.sie.finance-entry.purchase-invoice-entry .finance-header-field.field-buying_price_list,
+.sie.finance-entry.purchase-invoice-entry .finance-header-field.field-price_list_currency,
+.sie.finance-entry.purchase-invoice-entry .finance-header-field.field-plc_conversion_rate,
+.sie.finance-entry.purchase-invoice-entry .finance-header-field.field-credit_to{display:none!important}
+.sie.finance-entry.purchase-invoice-entry .finance-header-field.finance-hidden-field{display:none!important}
+.sie.finance-entry.purchase-invoice-entry:not(.purchase-stock-enabled) .finance-header-field.field-set_warehouse,
+.sie.finance-entry.purchase-invoice-entry:not(.purchase-stock-enabled) .finance-detail-field.field-warehouse{display:none!important}
 .sie.finance-entry.payment-entry-page .finance-header-field.finance-hidden-field{display:none!important}
-.sie .finance-entry.payment-entry-page .finance-reference-grid .form-group,.sie .finance-entry.payment-entry-page .finance-reference-grid .frappe-control{min-width:120px}
+.sie.finance-entry.payment-entry-page .finance-reference-grid .form-group,.sie.finance-entry.payment-entry-page .finance-reference-grid .frappe-control{min-width:120px}
 @media(max-width:760px){.sie .finance-entry .finance-detail-grid{grid-template-columns:repeat(2,minmax(120px,1fr))}}
 
 .sie .erp-status-pill,.sie .fbr-status-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);line-height:18px}
@@ -244,3 +245,83 @@
 .sie.finance-entry.payment-entry-page .payment-party-grid select{font-size:15px!important;line-height:21px!important;height:32px!important;min-height:32px!important;padding:5px 8px!important}
 .sie.finance-entry.payment-entry-page .payment-party-grid .control-input-wrapper .link-btn{height:32px!important;min-height:32px!important}
 .sie.finance-entry.payment-entry-page .payment-party-grid .field-payment_type .select-icon{top:0!important;bottom:0!important;right:10px!important;display:flex;align-items:center}
+.sie.finance-entry.payment-entry-page .order-side .field-remarks textarea{height:72px!important;min-height:72px!important;line-height:20px!important;resize:vertical}
+.sie.finance-entry.payment-entry-page .order-side .field-remarks .control-input-wrapper{height:76px!important;min-height:76px!important;align-items:stretch}
+.sie.finance-entry.payment-entry-page .order-side .field-remarks .control-value{height:72px!important;min-height:72px!important;white-space:pre-wrap;overflow:auto;padding:5px 7px!important;line-height:20px!important}
+.sie.finance-entry.payment-entry-page .order-side .field-custom_remarks{width:100%;min-width:190px}
+.sie.finance-entry.payment-entry-page .order-side .field-custom_remarks .checkbox{width:100%;min-height:34px;margin:0}
+.sie.finance-entry.payment-entry-page .order-side .field-custom_remarks .checkbox label{display:flex!important;align-items:center!important;justify-content:flex-start;gap:8px;width:100%;min-height:34px;padding:4px 8px!important;white-space:nowrap}
+.sie.finance-entry.payment-entry-page .order-side .field-custom_remarks .input-area{width:22px;min-width:22px;height:24px;justify-content:center}
+.sie.finance-entry.payment-entry-page .order-side .field-custom_remarks .input-area input[type=checkbox]{width:18px;height:18px;min-width:18px;margin:0;accent-color:var(--accent)}
+.sie.finance-entry.payment-entry-page .order-side .field-custom_remarks .label-area{flex:1;white-space:nowrap;font-size:13px;font-weight:600}
+.sie.finance-entry .flow-actions .toggle-side{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 38%,var(--border));border-radius:20px;font-weight:700;line-height:18px}
+.sie.finance-entry .flow-actions .toggle-side:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.sie.finance-entry.payment-entry-page .order-side .field-custom_remarks .input-area{width:28px;min-width:28px;height:26px}
+.sie.finance-entry.payment-entry-page .order-side .field-custom_remarks .input-area input[type=checkbox]{width:22px!important;height:22px!important;min-width:22px!important;flex:0 0 22px;margin:0!important;border:1px solid var(--accent)!important;background-position:center!important}
+.sie.finance-entry.payment-entry-page .order-side .field-custom_remarks .input-area input[type=checkbox]:checked{background-color:var(--accent)!important;background-size:70%,100%!important;border-color:var(--accent)!important}
+.sie.finance-entry .flow-actions .toggle-side{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+.sie.finance-entry .flow-actions .toggle-side:hover{background:color-mix(in srgb,var(--accent) 82%,#000)!important;border-color:color-mix(in srgb,var(--accent) 82%,#000)!important;color:#fff!important}
+
+.sie.sales-invoice-entry-page .order-side .control-label,
+.sie.sales-invoice-entry-page .order-side label{font-size:11px!important;line-height:14px!important}
+.sie.sales-invoice-entry-page .order-side .control-input-wrapper input,
+.sie.sales-invoice-entry-page .order-side .control-input-wrapper textarea,
+.sie.sales-invoice-entry-page .order-side .control-input-wrapper select,
+.sie.sales-invoice-entry-page .order-side .control-input-wrapper .form-control,
+.sie.sales-invoice-entry-page .order-side .control-input-wrapper .input-with-feedback{font-size:12px!important;line-height:17px!important}
+.sie.sales-invoice-entry-page .order-side .stock-warehouse-settings{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:5px!important;align-items:stretch!important}
+.sie.sales-invoice-entry-page .order-side .stock-warehouse-settings>[data-field="update_stock"]{grid-column:1;min-width:0}
+.sie.sales-invoice-entry-page .order-side .stock-warehouse-settings>[data-field="update_stock"] .checkbox{margin:0;width:100%}
+.sie.sales-invoice-entry-page .order-side .stock-warehouse-settings>[data-field="update_stock"] .checkbox label{display:flex!important;align-items:center!important;justify-content:flex-start;gap:8px;width:100%;min-height:32px;padding:4px 8px!important;border:1px solid var(--border);border-radius:6px;background:var(--soft);white-space:nowrap}
+.sie.sales-invoice-entry-page .order-side .stock-warehouse-settings>[data-field="update_stock"] .input-area{display:flex;align-items:center;justify-content:center;width:24px;min-width:24px;height:22px}
+.sie.sales-invoice-entry-page .order-side .stock-warehouse-settings>[data-field="update_stock"] input[type=checkbox]{width:18px!important;height:18px!important;min-width:18px!important;margin:0!important;accent-color:var(--accent)}
+.sie.sales-invoice-entry-page .order-side .stock-warehouse-settings>[data-field="update_stock"] .label-area{font-size:11px;font-weight:700;white-space:nowrap}
+.sie.sales-invoice-entry-page .order-side .stock-warehouse-settings>[data-field="set_warehouse"]{grid-column:1;min-width:0}
+.sie.sales-invoice-entry-page .order-side .stock-warehouse-settings>[data-field="update_stock"] .checkbox label{background:transparent!important;border:0!important;padding-left:0!important;padding-right:0!important}
+.sie.sales-invoice-entry-page .order-side .stock-warehouse-settings>[data-field="update_stock"] input[type=checkbox]{appearance:auto!important;-webkit-appearance:checkbox!important;accent-color:var(--accent)!important;background:var(--surface)!important;border:2px solid var(--accent)!important;border-radius:4px}
+
+.sie.sales-invoice-entry-page .order-side section:first-child .control-label,
+.sie.sales-invoice-entry-page .order-side section:first-child label{font-size:12px!important;line-height:15px!important;margin-bottom:2px!important}
+.sie.sales-invoice-entry-page .order-side section:first-child .control-input-wrapper{height:27px!important;min-height:27px!important}
+.sie.sales-invoice-entry-page .order-side section:first-child .control-input-wrapper input,
+.sie.sales-invoice-entry-page .order-side section:first-child .control-input-wrapper textarea,
+.sie.sales-invoice-entry-page .order-side section:first-child .control-input-wrapper select,
+.sie.sales-invoice-entry-page .order-side section:first-child .control-input-wrapper .form-control,
+.sie.sales-invoice-entry-page .order-side section:first-child .control-input-wrapper .input-with-feedback{font-size:13px!important;line-height:18px!important;height:25px!important;min-height:25px!important;padding:3px 6px!important}
+.sie.sales-invoice-entry-page .order-side section:first-child>[data-field="update_stock"] .label-area{font-size:12px!important}
+
+.sie.finance-entry.purchase-invoice-entry .order-side .control-label,
+.sie.finance-entry.purchase-invoice-entry .order-side label{font-size:12px!important;line-height:15px!important;margin-bottom:2px!important}
+.sie.finance-entry.purchase-invoice-entry .order-side .control-input-wrapper{height:27px!important;min-height:27px!important}
+.sie.finance-entry.purchase-invoice-entry .order-side .control-input-wrapper input,
+.sie.finance-entry.purchase-invoice-entry .order-side .control-input-wrapper textarea,
+.sie.finance-entry.purchase-invoice-entry .order-side .control-input-wrapper select,
+.sie.finance-entry.purchase-invoice-entry .order-side .control-input-wrapper .form-control,
+.sie.finance-entry.purchase-invoice-entry .order-side .control-input-wrapper .input-with-feedback{font-size:13px!important;line-height:18px!important;height:25px!important;min-height:25px!important;padding:3px 6px!important}
+.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows{min-width:1000px!important}
+.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows th:nth-child(1),.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows td:nth-child(1){width:230px}
+.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows th:nth-child(2),.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows td:nth-child(2){width:85px}
+.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows th:nth-child(3),.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows td:nth-child(3){width:75px}
+.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows th:nth-child(4),.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows td:nth-child(4){width:115px}
+.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows th:nth-child(5),.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows td:nth-child(5){width:95px}
+.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows td:nth-child(1) .frappe-control{min-width:210px}
+.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows td:nth-child(2) .frappe-control{min-width:65px}
+.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows td:nth-child(3) .frappe-control{min-width:75px}
+.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows td:nth-child(4) .frappe-control{min-width:100px}
+.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows td:nth-child(5) .frappe-control{min-width:75px}
+.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows th:nth-child(6),.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows td:nth-child(6){width:130px}
+.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows th:nth-child(7),.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows td:nth-child(7){width:70px}
+.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows th:nth-child(8),.sie.finance-entry.purchase-invoice-entry .purchase-invoice-rows td:nth-child(8){width:38px}
+.sie.finance-entry.purchase-invoice-entry .finance-detail-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end}
+.sie.finance-entry.purchase-invoice-entry .finance-detail-field{min-width:0}
+@media(max-width:850px){.sie.finance-entry.purchase-invoice-entry .finance-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sie.finance-entry.purchase-invoice-entry .finance-detail-grid{grid-template-columns:1fr}}
+.sie.finance-entry.purchase-invoice-entry .order-side .field-update_stock{width:100%;min-width:0}
+.sie.finance-entry.purchase-invoice-entry .order-side .field-update_stock .checkbox{width:100%;margin:0}
+.sie.finance-entry.purchase-invoice-entry .order-side .field-update_stock .checkbox label{display:flex!important;align-items:center!important;justify-content:flex-start;gap:8px;width:100%;min-height:32px;margin:0;padding:4px 0!important;white-space:nowrap}
+.sie.finance-entry.purchase-invoice-entry .order-side .field-update_stock .input-area{display:flex;align-items:center;justify-content:center;width:26px;min-width:26px;height:24px}
+.sie.finance-entry.purchase-invoice-entry .order-side .field-update_stock input[type=checkbox]{appearance:auto!important;-webkit-appearance:checkbox!important;accent-color:var(--accent)!important;width:20px!important;height:20px!important;min-width:20px!important;margin:0!important;border:2px solid var(--accent)!important;border-radius:4px;background:var(--surface)!important}
+.sie.finance-entry.purchase-invoice-entry .order-side .field-update_stock .label-area{flex:1;white-space:nowrap;font-size:12px;font-weight:700}
+.sie.finance-entry.purchase-invoice-entry .order-side .field-remarks .control-input-wrapper{height:76px!important;min-height:76px!important;align-items:stretch}
+.sie.finance-entry.purchase-invoice-entry .order-side .field-remarks textarea{height:72px!important;min-height:72px!important;line-height:20px!important;padding:5px 7px!important;resize:vertical}
+.sie.finance-entry.purchase-invoice-entry .order-side .field-remarks .control-value{height:72px!important;min-height:72px!important;white-space:pre-wrap;overflow:auto;padding:5px 7px!important;line-height:20px!important}
