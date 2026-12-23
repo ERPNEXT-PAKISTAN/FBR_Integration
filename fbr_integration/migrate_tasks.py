@@ -48,7 +48,12 @@ def ensure_sales_invoice_status_page():
 	page_name = page_data["name"]
 	if frappe.db.exists("Page", page_name):
 		page = frappe.get_doc("Page", page_name)
-		page.update(page_data)
+		# Standard JSON fixtures contain creation/modified metadata from the
+		# developer site. Applying that stale ``modified`` value to a live Page
+		# makes Document.save() raise TimestampMismatchError. Sync only the
+		# fields authored by this app and keep the live timestamps intact.
+		managed_fields = {"doctype", "name", "creation", "modified", "modified_by", "owner", "docstatus"}
+		page.update({key: value for key, value in page_data.items() if key not in managed_fields})
 		page.save(ignore_permissions=True)
 	else:
 		frappe.get_doc(page_data).insert(ignore_permissions=True)
